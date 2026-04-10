@@ -72,7 +72,7 @@ android {
   
   experimentalProperties["android.experimental.enableGlobalSynthetics"] = true
   
-
+/*
   signingConfigs {
       create("custom") {
           val keyStorePath = "${rootProject.projectDir}/signing/signing-key.jks"
@@ -87,7 +87,7 @@ android {
           keyPassword = signing_keyPassword
       }
   }
-
+ */
   androidResources { generateLocaleConfig = true }
 
   buildFeatures {
@@ -96,13 +96,17 @@ android {
   }
 
   buildTypes {
+    /*
     debug {
       signingConfig = signingConfigs.getByName("custom")
     }
+      */
 
     release {
       isShrinkResources = false
+      /*
       signingConfig = signingConfigs.getByName("custom")
+       */
     }
   }
   

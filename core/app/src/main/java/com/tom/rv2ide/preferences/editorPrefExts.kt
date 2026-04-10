@@ -93,7 +93,7 @@ private class CommonConfigurations(
     addPreference(WordWrap())
     addPreference(UseMagnifier())
     addPreference(UseICU())
-    addPreference(AutoSave())
+    //addPreference(AutoSave2())
     addPreference(VisibiblePasswordFlag())
     addPreference(DeleteEmptyLines())
     addPreference(DeleteTabs())
@@ -307,17 +307,18 @@ private class UseMagnifier(
         getValue = EditorPreferences::useMagnifier::get,
     )
 
-@Parcelize
-private class AutoSave(
+/*@Parcelize
+private class AutoSave2(
     override val key: String = AUTO_SAVE,
     override val title: Int = string.idepref_editor_autoSave_title,
     override val summary: Int? = string.idepref_editor_autoSave_summary,
     override val icon: Int? = drawable.ic_save,
 ) :
     SwitchPreference(
-        setValue = EditorPreferences::autoSave::set,
-        getValue = EditorPreferences::autoSave::get,
+        setValue = EditorPreferences::autoSaveVar::set,
+        getValue = EditorPreferences::autoSaveVar::get,
     )
+ */
 
 @Parcelize
 private class CompletionsMatchLower(

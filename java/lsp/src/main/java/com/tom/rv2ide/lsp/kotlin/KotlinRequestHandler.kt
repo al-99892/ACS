@@ -147,20 +147,22 @@ class KotlinRequestHandler(
           val currentTime = System.currentTimeMillis()
           val lastSync = lastSyncTime[uri] ?: 0L
   
-          // Non-blocking sync
+          // Blocking sync
           if (!documentManager.isDocumentOpen(uri)) {
-              launch(Dispatchers.IO) {
+              async(Dispatchers.IO) {
                   documentManager.ensureDocumentOpen(params.file)
                   lastSyncTime[uri] = currentTime
               }
+                  .await()
           } else if (currentTime - lastSync > 100L && fileContent.isNotEmpty()) { // Reduced from 300L
-              launch(Dispatchers.IO) {
+              async(Dispatchers.IO) {
                   val currentVersion = documentManager.getDocumentVersion(uri)
                   val newVersion = currentVersion + 1
                   documentManager.setDocumentVersion(uri, newVersion)
                   documentManager.notifyDocumentChange(params.file, fileContent, newVersion)
                   lastSyncTime[uri] = currentTime
               }
+                  .await()
           }
   
           val lspParams = JsonObject().apply {

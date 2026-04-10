@@ -119,7 +119,7 @@ object EditorPreferences {
       prefManager.putInt(TAB_SIZE, value)
     }
 
-  var autoSave: Boolean
+  var autoSaveVar: Boolean
     get() = prefManager.getBoolean(AUTO_SAVE, false)
     set(value) {
       prefManager.putBoolean(AUTO_SAVE, value)
