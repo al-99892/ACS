@@ -172,9 +172,9 @@ open class ApiVersionsParser {
 
       when (attribute.name.localPart) {
         ATTR_NAME -> name = attribute.value
-        ATTR_SIN -> since = attribute.value.toInt()
-        ATTR_DEPR -> deprecated = attribute.value.toInt()
-        ATTR_REM -> removed = attribute.value.toInt()
+        ATTR_SIN -> since = attribute.value.toFloat().toInt()
+        ATTR_DEPR -> deprecated = attribute.value.toFloat().toInt()
+        ATTR_REM -> removed = attribute.value.toFloat().toInt()
       }
     }
 
