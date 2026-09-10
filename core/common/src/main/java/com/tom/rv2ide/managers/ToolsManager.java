@@ -17,10 +17,17 @@
  */
 package com.tom.rv2ide.managers;
 
+import static com.tom.rv2ide.utils.Environment.mkdirIfNotExits;
+
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 
 import com.blankj.utilcode.util.FileUtils;
 import com.blankj.utilcode.util.ResourceUtils;
+import com.blankj.utilcode.util.ZipUtils;
 import com.tom.rv2ide.app.BaseApplication;
 import com.tom.rv2ide.app.configuration.IDEBuildConfigProvider;
 import com.tom.rv2ide.app.configuration.IJdkDistributionProvider;
@@ -31,15 +38,19 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Properties;
 import java.util.concurrent.CompletableFuture;
-
+import android.content.Context;
+import android.widget.Toast;
 import kotlin.io.ConstantsKt;
 import kotlin.io.FilesKt;
 
@@ -66,7 +77,8 @@ public class ToolsManager {
       extractAndroidJar();
       extractColorScheme(app);
       writeInitScript();
-
+      extractKotlinLsp(app);
+      copyLogger(app);
       deleteIdeenv();
     }).whenComplete((__, error) -> {
       if (error != null) {
@@ -181,9 +193,7 @@ public class ToolsManager {
 
   private static void extractAapt2() {
     if (!Environment.AAPT2.exists()) {
-      final var context = BaseApplication.getBaseInstance();
-      final var nativeLibraryDir = context.getApplicationInfo().nativeLibraryDir;
-      final var sourceAapt2 = new File(nativeLibraryDir, "libaapt2.so");
+      final var sourceAapt2 = new File(Environment.BIN_DIR, "aapt2");   // Use the aapt2 installed on the system
       if (sourceAapt2.exists() && sourceAapt2.isFile()) {
         FilesKt.copyTo(sourceAapt2, Environment.AAPT2, true, ConstantsKt.DEFAULT_BUFFER_SIZE);
       } else {
@@ -220,5 +230,59 @@ public class ToolsManager {
   private static String readInitScript() {
     return ResourceUtils.readAssets2String(getCommonAsset("androidide.init.gradle"));
   }
+  private static void extractKotlinLsp(Context context) {
+    final File binDir = new File(Environment.SERVERS_KOTLIN_DIR,"bin");
+    final File zipFile = new File(Environment.TMP_DIR, "kotlin-language-server.zip");
+    if (!binDir.exists())
+    {
+      try
+      {
+        copyAssetFile("kotlin-language-server.zip", zipFile, context);
 
+        final File serversKotlinDirectory = new File(Environment.SERVERS_KOTLIN_DIR,".."); // the zip file needs to be unpacked in the parent directory
+        ZipUtils.unzipFile(zipFile, serversKotlinDirectory);
+      } catch (Error | IOException e)
+      {
+        Log.e("An error occurred while extracting Kotlin LSP", String.valueOf(e));
+        // Show error toast
+        new Handler(Looper.getMainLooper()).post(() ->
+            Toast.makeText(context, "Failed to extract Kotlin LSP", Toast.LENGTH_LONG).show());
+      }
+    }
+  }
+  private static void copyLogger(Context context)
+  {
+    final String assetName = "logger-runtime.aar";
+    final File destDir = new File(Environment.HOME,"plugins/logger");
+    final File LoggerFile = new File(destDir, assetName);
+    if (!destDir.exists())
+    {
+      try
+      {
+        mkdirIfNotExits(destDir);
+        copyAssetFile(assetName, LoggerFile, context);
+      } catch (Error | IOException e)
+      {
+        Log.e("An error occurred while copying the logger runtime", String.valueOf(e));
+        // Show error toast
+        new Handler(Looper.getMainLooper()).post(() ->
+            Toast.makeText(context, "Failed to copy the logger runtime", Toast.LENGTH_LONG).show());
+      }
+    }
+  }
+
+  private static void copyAssetFile(String inFileName, File outFile, Context context) throws IOException
+  {
+    byte[] buffer = new byte[1024];
+    int read;
+    InputStream in = context.getAssets().open(inFileName);
+    OutputStream out = new FileOutputStream(outFile);
+    while ((read = in.read(buffer)) != -1)
+    {
+      out.write(buffer, 0, read);
+    }
+    in.close();
+    out.flush();
+    out.close();
+  }
 }

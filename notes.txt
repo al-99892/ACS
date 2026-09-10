@@ -1,0 +1,5 @@
+To compile logwire select directory "external/logwire" in Android Studio and use Build...Assemble to build and automatically copy it to the assets directory
+
+All new plugins are now stored in the assets directory: core/app/src/main/assets and copied to the appropriate runtime directory by ToolsManager.java.
+
+To backup the git archive, use bundle.bat, which copies the bundle to onedrive

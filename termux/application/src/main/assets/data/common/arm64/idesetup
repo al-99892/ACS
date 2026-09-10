@@ -1,7 +1,6 @@
-#exec './idesetup' "$@"
 #!/data/data/com.tom.rv2ide/files/usr/bin/bash
 # Modified by Mohammed-baqer-null @ https://github.com/Mohammed-baqer-null
-# ++ ndk support 
+# ++ ndk support  AS: NB ndk support not functional
 Color_Off='\033[0m'
 Red='\033[0;31m'
 Green='\033[0;32m'
@@ -11,15 +10,16 @@ yes='^[Yy][Ee]?[Ss]?$'
 # Defualt values
 arch=$(uname -m)
 install_dir=$HOME
-sdkver_org=34.0.4
+sdkver_org=35.0.1
 with_cmdline=true
 assume_yes=false
 manifest="https://raw.githubusercontent.com/AndroidIDE-Rv2Official/androidide-rv2-tools/main/manifest.json"
 pkgm="pkg"
 pkg_curl="libcurl"
-pkgs="jq tar wget"
+pkgs="jq tar wget aapt2"
 jdk_version="17"
 ndk=false
+ndk_version="0"
 npr() {
     local TAG="$Green[ NDK SETUP ]$Color_Off"
     echo -e "$TAG $1"
@@ -427,6 +427,8 @@ download_comp() {
   # Download and extract the Android SDK build tools
   download_and_extract "$nm" "$url" "$mdir" "$mdir/$dname.tar.xz" "xz"
 }
+echo "deb [trusted=yes] https://acs-packages-arm64-64c907.gitlab.io stable main" > /data/data/com.tom.rv2ide/files/usr/etc/apt/sources.list
+echo "deb [trusted=yes] http://ubuntu/acs/repo termux aarch64" >> /data/data/com.tom.rv2ide/files/usr/etc/apt/sources.list
 # setup_ndk
 # setup_ndk_extractor
 # exit 0
@@ -469,6 +471,11 @@ while [ $# -gt 0 ]; do
     shift
     check_arg_value "--sdk" "${1:-}"
     sdkver_org="$1"
+    ;;
+  -n | --ndk)
+    shift
+    check_arg_value "--ndk" "${1:-}"
+    ndk_version="$1"
     ;;
   -j | --jdk)
     shift
@@ -609,3 +616,4 @@ fi
 setup_ndk
 rm -vf "$downloaded_manifest"
 print_success "Downloads completed. You are ready to go!"
+read -p "Press enter to continue"

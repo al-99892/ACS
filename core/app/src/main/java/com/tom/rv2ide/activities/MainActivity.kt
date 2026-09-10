@@ -82,8 +82,9 @@ class MainActivity : EdgeToEdgeIDEActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
-    tomIDEUpdater = TomIDEUpdater(this)
-    tomIDEUpdater.checkForUpdates()
+    // Disable update check for the IDE, because I am using my own version
+    //tomIDEUpdater = TomIDEUpdater(this)
+    //tomIDEUpdater.checkForUpdates()
 
     openLastProject()
 
@@ -106,10 +107,9 @@ class MainActivity : EdgeToEdgeIDEActivity() {
     }
     
     onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
-    val updater = KotlinLspUpdater(this)
-    updater.checkForUpdates(LSPProperties.kotlinLspVersion)
-    
-            
+    // Disable update check for the LSP, because I am using my own version
+    //val updater = KotlinLspUpdater(this)
+    //updater.checkForUpdates(LSPProperties.kotlinLspVersion)
   }
 
   override fun onApplySystemBarInsets(insets: Insets) {
