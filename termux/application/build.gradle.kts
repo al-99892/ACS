@@ -20,7 +20,7 @@ import com.tom.rv2ide.build.config.BuildConfig
 
 plugins {
     id("com.android.library")
-    id("kotlin-android")
+    // id("kotlin-android")
 }
 
 val packageVariant = System.getenv("TERMUX_PACKAGE_VARIANT") ?: "apt-android-7" // Default: "apt-android-7"
@@ -51,7 +51,8 @@ dependencies {
     implementation(libs.common.markwon.extStrikethrough)
     implementation(libs.common.markwon.linkify)
     implementation(libs.common.markwon.recycler)
-
+    
+    implementation(projects.core.projects)
     implementation(projects.core.common)
     implementation(projects.core.resources)
     implementation(projects.termux.view)

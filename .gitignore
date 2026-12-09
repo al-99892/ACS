@@ -3,8 +3,7 @@ lint.sh
 fmt.sh
 clear_runs.py
 autopush.sh
-server
-java/lsp/src/main/java/com/tom/rv2ide/lsp/clang
+/server
 local.properties
 
 # Crowdin
@@ -108,3 +107,7 @@ scripts/
 # local.properties
 build.log
 .androidide
+
+external/logwire/build
+external/atc/build
+external/acsprovider/build
