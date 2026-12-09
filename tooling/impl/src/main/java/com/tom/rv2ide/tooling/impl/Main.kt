@@ -142,6 +142,8 @@ object Main {
         "-Dsun.stdout.encoding=UTF-8",
         "-Dsun.stderr.encoding=UTF-8",
         "-Dnative.encoding=UTF-8",
+        "-Dorg.gradle.daemon.idletimeout=10800000",  // 3 hours in milliseconds
+        
     )
 
     // Also enforce via environment for any forked JVM

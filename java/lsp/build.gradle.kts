@@ -20,8 +20,9 @@ import com.tom.rv2ide.build.config.BuildConfig
 
 plugins {
   id("com.android.library")
-  id("kotlin-android")
-  id("kotlin-kapt")
+  alias(libs.plugins.ksp)
+  // id("kotlin-android")
+  // id("kotlin-kapt")
 }
 
 android {
@@ -34,15 +35,16 @@ android {
   }
 }
 
-kapt {
-  arguments {
-    arg("eventBusIndex", "${BuildConfig.packageName}.events.LspJavaEventsIndex")
-  }
-}
+// kapt {
+  // arguments {
+    // arg("eventBusIndex", "${BuildConfig.packageName}.events.LspJavaEventsIndex")
+  // }
+// }
 
 dependencies {
-  kapt(projects.annotation.processors)
-  kapt(libs.google.auto.service)
+  // kapt(projects.annotation.processors)
+  // kapt(libs.google.auto.service)
+  ksp(libs.dev.zacsweers.autoservice)
 
   api(projects.core.indexingApi)
   api(projects.core.projectdata)
